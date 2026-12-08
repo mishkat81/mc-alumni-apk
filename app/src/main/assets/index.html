@@ -871,5 +871,18 @@ function openZoom(src){ document.getElementById('zoomImg').src=src; document.get
 function closeZoom(){document.getElementById('zoomModal').classList.remove('open');}
 render(); showSavedBox(); loadSettings(); updateNetStatus();
 </script>
+  <!-- ফ্লোটিং হোম বাটন -->
+<style>
+.floating-home{
+  position:fixed; bottom:95px; right:14px; z-index:999;
+  width:56px; height:56px; border-radius:50%;
+  background:linear-gradient(135deg,#E8C86A,#C9A227);
+  color:#0B1E3B; font-size:26px; font-weight:700;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 14px rgba(0,0,0,0.4);
+  border:2px solid #fff; cursor:pointer;
+}
+</style>
+<div class="floating-home" onclick="show('home')">⌂</div>
 </body>
 </html>
