@@ -73,17 +73,37 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    // Back বাটন - গ্যালারির বড় ছবি প্রথমে বন্ধ হবে, তারপর অ্যাপ বন্ধ হবে
+       // Back বাটন - ওয়ার্নিং সহ বন্ধ হবে, মিনিমাইজ হবে না
     override fun onBackPressed() {
-        // গ্যালারির Modal খোলা আছে কিনা দেখি
         webView.evaluateJavascript(
-            "(function(){ var m=document.getElementById('zoomModal'); if(m && m.classList.contains('open')){ m.classList.remove('open'); return 'closed'; } return 'notopen'; })();"
+            "(function(){ " +
+            "var m=document.getElementById('zoomModal'); " +
+            "if(m && m.classList.contains('open')){ m.classList.remove('open'); return 'closed'; } " +
+            "var home=document.getElementById('home'); " +
+            "if(home && !home.classList.contains('active')){ return 'nothome'; } " +
+            "return 'home'; })();"
         ) { result ->
-            if (result == "\"notopen\"") {
-                // Modal খোলা নাই, তাহলে স্বাভাবিক Back
-                super.onBackPressed()
+            when (result) {
+                "\"closed\"" -> {
+                    // গ্যালারির ছবি বন্ধ হলো, অ্যাপ বন্ধ হবে না
+                }
+                "\"nothome\"" -> {
+                    // হোমে নাই, তাই হোমে ফিরে যাবে
+                    webView.evaluateJavascript("show('home');", null)
+                }
+                else -> {
+                    // হোমে আছে, তাই ওয়ার্নিং দেখাবে
+                    androidx.appcompat.app.AlertDialog.Builder(this)
+                        .setTitle("MC Alumni")
+                        .setMessage("আপনি কি অ্যাপ থেকে বের হতে চান?")
+                        .setPositiveButton("হ্যাঁ, বের হবো") { _, _ ->
+                            finishAffinity()
+                        }
+                        .setNegativeButton("না, থাকবো", null)
+                        .setCancelable(false)
+                        .show()
+                }
             }
-            // Modal খোলা থাকলে শুধু Modal বন্ধ হবে, অ্যাপ বন্ধ হবে না
         }
     }
 }
