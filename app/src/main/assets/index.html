@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>MC College Chemistry Alumni</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Hind Siliguri',Arial,sans-serif}
+body{background:#0B1E3B;max-width:480px;margin:0 auto;padding-bottom:85px;color:#fff}
+/* SPLASH */
+#splash{position:fixed;inset:0;background:radial-gradient(circle at 50% 30%,#132A4D,#0B1E3B 70%);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity 0.6s}
+#splash.hide{opacity:0;pointer-events:none}
+#splash .s-logo{width:110px;height:110px;background:linear-gradient(135deg,#E8C86A,#C9A227);border-radius:50%;display:flex;align-items:center;justify-content:center;border:4px solid #fff;box-shadow:0 0 40px rgba(201,162,39,0.6);animation:pop 0.8s ease}
+@keyframes pop{0%{transform:scale(0.5);opacity:0}100%{transform:scale(1);opacity:1}}
+#splash .s-logo b{font-family:'Playfair Display',serif;font-size:36px;color:#0B1E3B}
+#splash h1{font-family:'Playfair Display',serif;font-size:34px;color:#E8C86A;margin:18px 0 4px;line-height:1.1}
+#splash p{color:#C9A227;letter-spacing:3px;font-size:12px}
+#splash small{color:#9FB0CC;letter-spacing:1px;font-size:11px;margin-top:4px}
+.s-loader{width:120px;height:4px;background:#132A4D;border-radius:10px;margin-top:22px;overflow:hidden}
+.s-loader div{height:100%;width:40%;background:#C9A227;border-radius:10px;animation:load 1.2s infinite}
+@keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+/* LANDSCAPE LOCK */
+#rotateMsg{position:fixed;inset:0;background:#0B1E3B;z-index:9998;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+#rotateMsg b{font-size:20px;color:#E8C86A}
+#rotateMsg p{color:#fff;margin-top:8px}
+@media (orientation: landscape) and (max-width:900px){ #rotateMsg{display:flex} }
+/* TOP BAR - লোগো | টাইটেল | সিংক মাঝখানে | ৩ডট ডানে */
+.top{background:#0B1E3B;padding:13px 14px;display:flex;align-items:center;gap:10px}
+.top .logo-box{width:52px;height:52px;background:#C9A227;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid #fff;cursor:pointer}
+.top .logo-box b{font-family:'Playfair Display',serif;font-size:16px;color:#0B1E3B;line-height:1}
+.top b{font-size:14.5px;color:#fff;line-height:1.3}.top small{color:#C9A227;font-size:11px}
+.top .title-wrap{flex:1;min-width:0;cursor:pointer}
+.sync-btn{display:flex;align-items:center;gap:5px;background:#132A4D;border:1px solid #C9A227;border-radius:20px;padding:6px 10px;cursor:pointer;flex-shrink:0;margin:0 auto}
+.sync-btn .dot{width:9px;height:9px;border-radius:50%;background:#2ECC71}
+.sync-btn.offline .dot{background:#FF5A5A}
+.sync-btn .sync-icon{font-size:15px;color:#E8C86A}
+.sync-btn.syncing .sync-icon{animation:spin 1s linear infinite}
+@keyframes spin{100%{transform:rotate(360deg)}}
+.sync-btn small{font-size:10px;color:#C9A227}
+.menu-btn{font-size:22px;color:#C9A227;cursor:pointer;flex-shrink:0;padding:4px 2px 4px 8px;margin-left:auto}
+.hero-design{background:#0E2447;text-align:center;padding:22px 16px 20px;position:relative;overflow:hidden}
+.hero-design h1{font-family:'Playfair Display',serif;font-size:32px;color:#E8C86A;line-height:1.1;margin:8px 0 6px;position:relative}
+.hero-design .line{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0}
+.hero-design .line span{display:block;width:55px;height:1.5px;background:#C9A227}
+.hero-design .line i{width:7px;height:7px;background:#C9A227;transform:rotate(45deg);display:block}
+.hero-design p{font-size:12px;letter-spacing:2.5px;color:#D8B84A}
+.hero-design small{font-size:11px;letter-spacing:1px;color:#9FB0CC}
+.welcome-banner{background:linear-gradient(90deg,#132A4D,#1A3A66,#132A4D);border:1px solid #C9A227;border-radius:14px;padding:14px 12px;text-align:center;margin:12px 0 10px}
+.welcome-banner b{font-size:18px;color:#fff;display:block;line-height:1.4}
+.welcome-banner b span{color:#E8C86A}
+.welcome-banner small{color:#C9A227;font-size:12.5px}
+.teacher-bar{background:linear-gradient(90deg,#B8941F,#C9A227,#E8C86A,#C9A227,#B8941F);color:#0B1E3B;border-radius:12px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;margin:0 0 14px;font-weight:700;font-size:14px;box-shadow:0 3px 12px rgba(201,162,39,0.35);border:1px solid #FFE88A}
+.teacher-bar .t-left{display:flex;gap:10px;align-items:center}
+.teacher-bar .t-icon{width:38px;height:38px;background:#0B1E3B;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.teacher-bar small{font-weight:400;font-size:11px;display:block;color:#3A2E00}
+.teacher-bar .t-arrow{font-size:22px;font-weight:700}
+.page{display:none;padding:16px;background:#0B1E3B}.page.active{display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card-btn{background:#132A4D;border:1.5px solid #C9A227;border-radius:16px;padding:20px 10px;text-align:center;cursor:pointer;min-height:135px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.card-btn .icon{font-size:30px;color:#C9A227;line-height:1}.card-btn b{font-size:16px;display:block;margin-top:8px;color:#fff}.card-btn small{color:#C9A227;font-size:12px}
+input{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin-bottom:4px;font-size:15px;background:#fff;color:#111}
+input:disabled{background:#E8E8E8;color:#555}
+input.error-border{border:2px solid #FF5A5A !important;background:#FFF0F0}
+.hint{font-size:11.5px;color:#C9A227;margin:0 0 8px 4px}
+.err{color:#FF8A8A;font-size:13px;margin:2px 0 10px;display:none}
+.info-box{background:#132A4D;border:1px solid #C9A227;border-radius:12px;padding:12px;font-size:13px;line-height:1.6;margin-bottom:12px}
+.lock-box{background:#1A3A2A;border:1px solid #2ECC71;border-radius:12px;padding:12px;font-size:13px;line-height:1.6;margin-bottom:12px;display:none}
+.saved-box{background:#fff;color:#111;border-radius:14px;padding:14px;margin-bottom:12px;display:none}
+.saved-box img{width:70px;height:70px;border-radius:50%;object-fit:cover;border:2px solid #C9A227}
+.debug-box{background:#1A1A1A;border:1px dashed #888;border-radius:12px;padding:12px;font-size:12px;line-height:1.6;margin-bottom:12px;display:none;white-space:pre-wrap;word-break:break-word;color:#fff}
+.btn{width:100%;background:#C9A227;color:#0B1E3B;border:none;padding:15px;border-radius:12px;font-size:17px;font-weight:700;cursor:pointer}
+.btn:disabled{background:#8A7A3A;cursor:not-allowed}
+.btn-navy{width:100%;background:#0B1E3B;color:#fff;border:1px solid #C9A227;padding:13px;border-radius:12px;margin-top:8px;cursor:pointer}
+.btn-outline{width:100%;background:transparent;color:#E8C86A;border:1.5px solid #C9A227;padding:13px;border-radius:12px;margin-top:8px;cursor:pointer;font-weight:700}
+.btn-green{width:100%;background:#2ECC71;color:#fff;border:none;padding:13px;border-radius:12px;margin-top:8px;cursor:pointer;font-weight:700}
+.search{width:100%;padding:13px;border-radius:12px;border:none;font-size:15px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:12px 0;padding-bottom:5px}
+.chip{white-space:nowrap;padding:8px 16px;border-radius:20px;background:#132A4D;border:1px solid #C9A227;color:#fff;cursor:pointer}
+.chip.active{background:#C9A227;color:#0B1E3B}
+.alumni{background:#fff;color:#111;border-radius:14px;padding:12px;display:flex;gap:12px;margin-bottom:10px;align-items:center}
+.alumni img{width:60px;height:60px;border-radius:50%;object-fit:cover}
+.alumni small{color:#666}.call{background:#0B1E3B;color:#fff;border:none;padding:8px 12px;border-radius:20px;margin-left:auto;cursor:pointer}
+.timeline{border-left:3px solid #C9A227;margin-left:8px;padding-left:14px}
+.t-item{background:#fff;color:#111;border-radius:12px;padding:12px;margin-bottom:12px}
+.t-item img{width:100%;height:140px;object-fit:cover;border-radius:10px;margin-top:8px}
+.history-cover{width:100%;height:175px;object-fit:cover;border-radius:14px;border:1.5px solid #C9A227;margin-bottom:12px}
+.history-top{display:flex;gap:10px;margin-bottom:12px;align-items:center}
+.history-cover-btn{flex:1;height:52px;border-radius:14px;border:1.5px solid #C9A227;overflow:hidden;position:relative;cursor:pointer;padding:0;background:#000}
+.history-cover-btn img{width:100%;height:100%;object-fit:cover;opacity:0.7}
+.history-cover-btn span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;background:rgba(0,0,0,0.35)}
+.year-btn{height:52px;min-width:110px;background:#C9A227;color:#0B1E3B;border:none;border-radius:14px;font-weight:700;font-size:13px;cursor:pointer;padding:0 14px;flex-shrink:0}
+.year-chip-row{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px;padding-bottom:5px}
+.year-chip{white-space:nowrap;padding:8px 14px;border-radius:20px;background:#132A4D;border:1px solid #C9A227;color:#fff;cursor:pointer;font-size:13px}
+.year-chip.active{background:#C9A227;color:#0B1E3B}
+.year-sheet{position:fixed;left:50%;transform:translateX(-50%) translateY(100%);bottom:0;width:100%;max-width:480px;background:#fff;color:#111;border-radius:20px 20px 0 0;z-index:1000;transition:0.3s;max-height:70vh;overflow-y:auto;padding:16px}
+.year-sheet.open{transform:translateX(-50%) translateY(0)}
+.year-sheet-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:999;display:none}
+.year-sheet-overlay.open{display:block}
+.year-row{display:flex;justify-content:space-between;align-items:center;padding:13px 10px;border-bottom:1px solid #eee;cursor:pointer}
+.year-row b{font-size:15px;color:#0B1E3B}
+.year-row small{color:#666}
+.year-row.active{background:#FFF8E0;border-radius:10px}
+.gallery{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.gallery img{width:100%;height:110px;object-fit:cover;border-radius:10px;cursor:pointer}
+.gallery figure{margin:0}
+.gallery figcaption{font-size:11px;color:#C9A227;text-align:center;margin-top:3px}
+.teacher-card{background:#fff;color:#111;border-radius:16px;padding:16px;margin-bottom:12px;border:1.5px solid #C9A227}
+.teacher-card-top{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.teacher-card-top img{width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid #C9A227;cursor:pointer}
+.teacher-card-top b{font-size:16px;color:#0B1E3B}
+.teacher-card-top small{color:#C9A227;font-weight:700}
+.teacher-msg{background:#FFF8E0;border-left:4px solid #C9A227;border-radius:0 10px 10px 0;padding:12px;font-size:13.5px;line-height:1.7;color:#333;font-style:italic}
+.teacher-tag{display:inline-block;background:#0B1E3B;color:#C9A227;padding:4px 10px;border-radius:20px;font-size:11px;margin-bottom:8px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:999;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal img{max-width:100%;max-height:70vh;border-radius:12px;border:2px solid #C9A227}
+.modal-btns{display:flex;gap:10px;margin-top:16px;width:100%;max-width:320px}
+.modal-btns a,.modal-btns button{flex:1;padding:13px;border-radius:12px;border:none;font-size:15px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none}
+.set-item{background:#fff;color:#111;padding:15px;border-radius:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.set-item small{color:#666;font-size:12px}
+.switch{width:46px;height:26px;background:#ccc;border-radius:20px;position:relative;flex-shrink:0;transition:0.2s}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:0.2s}
+.switch.on{background:#2ECC71}
+.switch.on::after{left:23px}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#0B1E3B;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #C9A227;z-index:99}
+.bottom div{text-align:center;font-size:12px;color:#8A9AB5;cursor:pointer}
+.bottom div.active{color:#C9A227;font-weight:700}
+.upload{border:2px dashed #C9A227;border-radius:12px;padding:20px;text-align:center;background:#132A4D;margin-bottom:10px;cursor:pointer}
+.upload img{width:80px;height:80px;border-radius:50%;object-fit:cover;border:2px solid #C9A227}
+.save-status{font-size:13px;text-align:center;margin:8px 0;display:none;color:#2ECC71}
+.sync-toast{position:fixed;top:70px;left:50%;transform:translateX(-50%) translateY(-20px);background:#2ECC71;color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;z-index:1001;opacity:0;transition:0.3s;pointer-events:none}
+.sync-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.sync-toast.offline{background:#FF5A5A}
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <div class="s-logo"><b>MC</b></div>
+  <div style="font-size:22px;margin-top:14px">✦ &nbsp; ◆ &nbsp; ✦</div>
+  <h1>Celebrating<br>100 Years</h1>
+  <p>1927 - 2027</p>
+  <small>MC COLLEGE SYLHET • CHEMISTRY ALUMNI</small>
+  <div class="s-loader"><div></div></div>
+  <small style="margin-top:12px;color:#C9A227">১০০ বছরের গর্ব, এক পরিবার</small>
+</div>
+
+<div id="rotateMsg">
+  <div style="font-size:50px">📱</div>
+  <b>দয়া করে ফোন সোজা করে ধরুন</b>
+  <p>এই অ্যাপটি শুধু Portrait (খাড়া) ভাবে চলে।<br>ফোন কাত করলে চলবে না।</p>
+</div>
+
+<div id="syncToast" class="sync-toast">সিংক হয়ে গেছে ✅</div>
+
+<div class="top">
+  <div class="logo-box" onclick="show('home')"><b>MC</b></div>
+  <div class="title-wrap" onclick="show('home')"><b>Chemistry Alumni Association</b><br><small>MC College, Sylhet • এমসি কলেজ, সিলেট</small></div>
+  <div class="sync-btn" id="syncBtn" onclick="manualSync()" title="ডাটা সিংক করুন">
+    <span class="dot" id="netDot"></span>
+    <span class="sync-icon" id="syncIcon">↻</span>
+    <small id="syncTime">Sync</small>
+  </div>
+  <div class="menu-btn" onclick="show('settings')">≡</div>
+</div>
+
+<div id="home" class="page active" style="padding:0">
+  <div class="hero-design">
+    <div style="font-size:32px">✦ &nbsp; ◆ &nbsp; ✦</div>
+    <h1>Celebrating<br>100 Years</h1>
+    <div class="line"><span></span><i></i><span></span></div>
+    <p>1927 - 2027</p>
+    <small>MC COLLEGE SYLHET • CHEMISTRY</small>
+  </div>
+  <div style="padding:16px">
+    <div class="welcome-banner">
+      <b>১০০ বছরের গর্ব, <span>এক পরিবার</span></b>
+      <small>পুরনো বন্ধুদের খুঁজে নিন • স্মৃতি ফিরিয়ে আনুন</small>
+    </div>
+    <div class="teacher-bar" onclick="show('teachers')">
+      <div class="t-left">
+        <div class="t-icon">🎓</div>
+        <div>শিক্ষক ও কর্মচারীদের বাণী<small>আমাদের শ্রদ্ধেয় শিক্ষকদের কথা শুনুন</small></div>
+      </div>
+      <div class="t-arrow">›</div>
+    </div>
+    <div class="grid">
+      <div class="card-btn" onclick="show('search')"><div class="icon">◉</div><b>বন্ধুদের খুঁজুন</b><small>নাম, ব্যাচ, মোবাইল</small></div>
+      <div class="card-btn" onclick="show('myinfo')"><div class="icon">◎</div><b>আমার তথ্য</b><small>আপনার প্রোফাইল</small></div>
+      <div class="card-btn" onclick="show('history')"><div class="icon">▣</div><b>History</b><small>১৯২৭ - ২০২৭</small></div>
+      <div class="card-btn" onclick="show('gallery')"><div class="icon">⊞</div><b>Photos Gallery</b><small>স্মৃতির ছবি</small></div>
+    </div>
+  </div>
+</div>
+
+<div id="search" class="page">
+  <h3>বন্ধুদের খুঁজুন</h3><br>
+  <div class="teacher-bar" onclick="show('teachers')">
+    <div class="t-left">
+      <div class="t-icon">🎓</div>
+      <div>শিক্ষক ও কর্মচারীদের বাণী<small>ছবিসহ বাণী পড়ুন</small></div>
+    </div>
+    <div class="t-arrow">›</div>
+  </div>
+  <input class="search" id="searchInput" placeholder="নাম, ব্যাচ বা মোবাইল দিয়ে খুঁজুন..." onkeyup="filterAlumni()">
+  <div class="chips" id="chips">
+    <div class="chip active" onclick="filterBatch('all',this)">সব ব্যাচ</div>
+    <div class="chip" onclick="filterBatch('2010',this)">2010</div>
+    <div class="chip" onclick="filterBatch('2012',this)">2012</div>
+    <div class="chip" onclick="filterBatch('2015',this)">2015</div>
+    <div class="chip" onclick="filterBatch('2018',this)">2018</div>
+    <div class="chip" onclick="filterBatch('2020',this)">2020</div>
+  </div>
+  <div id="alumniList"></div>
+</div>
+
+<div id="myinfo" class="page">
+  <h3>আমার তথ্য</h3><br>
+  <div class="teacher-bar" onclick="show('teachers')">
+    <div class="t-left">
+      <div class="t-icon">🎓</div>
+      <div>শিক্ষক ও কর্মচারীদের বাণী<small>ছবিসহ বাণী পড়ুন</small></div>
+    </div>
+    <div class="t-arrow">›</div>
+  </div>
+  <div id="savedBox" class="saved-box">
+    <b style="color:#0B1E3B">আপনার সেভ করা তথ্য (শিট থেকে)</b><br><br>
+    <div style="display:flex;gap:12px;align-items:center">
+      <img id="savedImg" src="https://i.pravatar.cc/100?img=12">
+      <div><b id="savedName"></b><br><small id="savedDetails"></small></div>
+    </div>
+    <button class="btn-green" onclick="editMyInfo()">✎ তথ্য এডিট করুন</button>
+    <button class="btn-outline" style="color:#0B1E3B;border-color:#0B1E3B" onclick="resetVerify()">অন্য নাম দিয়ে যাচাই করুন</button>
+  </div>
+  <div class="info-box">
+    <b style="color:#E8C86A">⚠️ যাচাইয়ের জন্য ইংরেজিতে লিখুন</b><br>
+    সার্টিফিকেটে যেভাবে <b>ইংরেজিতে (English)</b> লেখা আছে, ঠিক ওইভাবে লিখুন। বাংলায় লিখলে মিলবে না।<br>
+    ছোট হাতের / বড় হাতের / ডট (.) / স্পেস নিয়ে চিন্তা নাই — সব একই ধরা হবে।
+    <br><br>
+    উদাহরণ: <b>Mishkat Ahmed</b> ✅ &nbsp; <b>মিশকাত আহমেদ</b> ❌
+  </div>
+  <div id="verifyBox">
+    <input id="vName" placeholder="আপনার নাম * English এ লিখুন" oninput="checkBangla(this)">
+    <div class="hint">যেমন: Mishkat Ahmed</div>
+    <input id="vBatch" placeholder="ব্যাচ * যেমন: 2002" inputmode="numeric" oninput="checkBangla(this)">
+    <div class="hint">যেমন: 2002 — বাংলায় ২০০২ লিখলেও হবে</div>
+    <input id="vFather" placeholder="পিতার নাম * English এ লিখুন" oninput="checkBangla(this)">
+    <div class="hint">যেমন: Md. Safar Uddin</div>
+    <input id="vMother" placeholder="মাতার নাম * English এ লিখুন" oninput="checkBangla(this)">
+    <div class="hint">যেমন: Moriyom Begum</div>
+    <div id="verifyErr" class="err">তথ্য মিলে নাই।</div>
+    <button class="btn" onclick="verifyStudent()">যাচাই করুন</button>
+    <button class="btn-outline" onclick="showDebug()">শিটে কি আছে দেখুন (ডিবাগ)</button>
+    <div id="debugBox" class="debug-box"></div>
+  </div>
+  <div id="verifiedBox" class="lock-box">
+    <b>যাচাই সফল!</b><br>
+    <span id="verifiedText"></span><br>
+    <small>নাম ও ব্যাচ লক করা — এটা বদলানো যাবে না। শুধু নিচের তথ্য বদলাতে পারবেন।</small>
+  </div>
+  <div id="formBox" style="display:none">
+    <input id="fName" disabled placeholder="নাম - লক করা">
+    <input id="fBatch" disabled placeholder="ব্যাচ - লক করা">
+    <div class="upload" onclick="document.getElementById('photo').click()">
+      <div id="photoPreview">ছবি আপলোড করুন<br><small style="color:#C9A227">JPG / PNG - ক্লিক করে ছবি দিন</small></div>
+      <input type="file" id="photo" hidden accept="image/*" onchange="previewPhoto(this)">
+    </div>
+    <input id="fMobile" placeholder="মোবাইল নম্বর * যেমন: 01712-345678" inputmode="numeric">
+    <div id="mobileErr" class="err">সঠিক বাংলাদেশি মোবাইল নম্বর দিন।</div>
+    <input id="fJob" placeholder="পেশা যেমন: শিক্ষক / কেমিস্ট">
+    <input id="fDistrict" placeholder="জেলা যেমন: সিলেট">
+    <input id="fAddress" placeholder="বর্তমান ঠিকানা">
+    <div id="saveStatus" class="save-status">সেভ হচ্ছে... একটু অপেক্ষা করেন</div>
+    <button class="btn" id="submitBtn" onclick="submitInfo()">সংরক্ষণ করুন</button>
+    <button class="btn-outline" onclick="cancelEdit()">বাতিল করুন</button>
+  </div>
+</div>
+
+<div id="history" class="page">
+  <h3 style="color:#C9A227">আমাদের ইতিহাস</h3><p>১৯২৭ - ২০২৭ • ১০০ বছর</p><br>
+  <div class="history-top">
+    <button class="history-cover-btn" onclick="openZoom(document.getElementById('historyImg').src)">
+      <img id="historyImg" src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800" alt="MC College History">
+      <span>MC College History • ছবি দেখুন</span>
+    </button>
+    <button class="year-btn" onclick="openYearSheet()">☰ সাল বাছুন<br><small style="font-weight:400;font-size:11px" id="yearBtnLabel">সব সাল</small></button>
+  </div>
+  <input class="search" id="historySearch" placeholder="🔍 সাল দিয়ে খুঁজুন... যেমন: 1971 / 1927" onkeyup="filterHistory()" inputmode="numeric">
+  <div class="year-chip-row" id="yearChips"></div>
+  <div class="timeline" id="historyList"></div>
+  <div id="historyEmpty" style="display:none;text-align:center;color:#C9A227;padding:20px;background:#132A4D;border-radius:12px">এই সালের কোনো ইতিহাস পাওয়া যায়নি।</div>
+</div>
+
+<div id="gallery" class="page">
+  <h3>Photos Gallery</h3><p style="color:#C9A227">ছবিতে ক্লিক করলে বড় হবে • ডাউনলোড করা যাবে</p><br>
+  <div class="gallery" id="galleryGrid"></div>
+</div>
+
+<div id="teachers" class="page">
+  <h3 style="color:#C9A227">শিক্ষক ও কর্মচারীদের বাণী</h3>
+  <p style="color:#9FB0CC;font-size:12.5px">আমাদের শ্রদ্ধেয় শিক্ষক ও কর্মচারীদের শুভেচ্ছা বাণী • ১০০ বছর পূর্তি</p><br>
+  <div class="chips" id="teacherChips">
+    <div class="chip active" onclick="filterTeacher('all',this)">সবাই</div>
+    <div class="chip" onclick="filterTeacher('অধ্যক্ষ',this)">অধ্যক্ষ</div>
+    <div class="chip" onclick="filterTeacher('শিক্ষক',this)">শিক্ষক</div>
+    <div class="chip" onclick="filterTeacher('কর্মচারী',this)">কর্মচারী</div>
+  </div>
+  <div id="teacherList"></div>
+</div>
+
+<div id="settings" class="page">
+  <h3>সেটিংস</h3><br>
+  <div class="set-item" onclick="show('myinfo')">
+    <div><b>প্রোফাইল</b><br><small>আপনার তথ্য দেখুন / এডিট করুন</small></div><span>›</span>
+  </div>
+  <div class="set-item" onclick="toggleNotif(this)">
+    <div><b>নোটিফিকেশন</b><br><small id="notifText">চালু আছে</small></div><div class="switch on" id="notifSwitch"></div>
+  </div>
+  <div class="set-item" onclick="toggleLang()">
+    <div><b>ভাষা</b><br><small id="langText">বাংলা — চাপ দিলে English হবে</small></div><span id="langVal">বাংলা ›</span>
+  </div>
+  <div class="set-item" onclick="show('help')">
+    <div><b>সাহায্য</b><br><small>কোনো সমস্যা হলে যোগাযোগ করুন</small></div><span>›</span>
+  </div>
+  <div class="set-item" onclick="show('developer')" style="border:1.5px solid #C9A227">
+    <div><b style="color:#0B1E3B">ডেভেলপার</b><br><small>All Apps World BD</small></div><span>›</span>
+  </div>
+  <br>
+  <div class="info-box" style="text-align:center">
+    <b>MC College Chemistry Alumni</b><br>
+    <small>Version 1.0.0 • 1927 - 2027 • ১০০ বছর</small><br>
+    <small id="lastSyncInfo" style="color:#C9A227">শেষ সিংক: এখনো হয় নাই</small>
+  </div>
+</div>
+
+<div id="help" class="page">
+  <h3>সাহায্য</h3><br>
+  <div style="background:#fff;color:#111;padding:20px;border-radius:14px;line-height:1.8">
+    <h3 style="color:#0B1E3B">কিভাবে ব্যবহার করবেন?</h3><br>
+    <b>১. যাচাই:</b> সার্টিফিকেট অনুযায়ী নাম, ব্যাচ, বাবা-মায়ের নাম দিয়ে যাচাই করুন। English এ লিখতে হবে।<br><br>
+    <b>২. তথ্য দিন:</b> যাচাই হলে মোবাইল, পেশা, জেলা, ঠিকানা আর ছবি দিন।<br><br>
+    <b>৩. এডিট:</b> পরে বদলাতে চাইলে আমার তথ্য → তথ্য এডিট করুন এ চাপ দিন।<br><br>
+    <b>৪. সমস্যা হলে:</b><br>
+    📞 WhatsApp: 017XXXXXXXX<br>
+    📧 Email: info@allappsworldbd.com<br><br>
+    <button class="btn" onclick="window.open('https://wa.me/88017XXXXXXXX','_blank')">WhatsApp এ মেসেজ করুন</button>
+  </div>
+  <button class="btn-navy" onclick="show('settings')">ফিরে যান</button>
+</div>
+
+<div id="developer" class="page">
+  <h3>ডেভেলপার</h3><br>
+  <div style="background:#fff;color:#111;padding:20px;border-radius:14px;text-align:center">
+    <div style="width:70px;height:70px;background:#C9A227;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px"><b style="font-size:22px;color:#0B1E3B">AA</b></div>
+    <h2 style="color:#0B1E3B">All Apps World BD</h2>
+    <p>MC College Chemistry Alumni App</p><br>
+    <p>📞 017XXXXXXXX</p>
+    <p>📧 info@allappsworldbd.com</p>
+    <p>🌐 allappsworldbd.com</p><br>
+    <p>Version: 1.0.0</p>
+    <p>Developed for MC College Chemistry Alumni Association</p>
+  </div>
+  <button class="btn-navy" onclick="show('settings')">ফিরে যান</button>
+</div>
+
+<div class="year-sheet-overlay" id="yearOverlay" onclick="closeYearSheet()"></div>
+<div class="year-sheet" id="yearSheet">
+  <div style="width:40px;height:5px;background:#ddd;border-radius:10px;margin:0 auto 12px"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h3 style="color:#0B1E3B">সাল বাছুন</h3>
+    <button onclick="closeYearSheet()" style="border:none;background:#eee;padding:8px 14px;border-radius:20px;cursor:pointer">✕ বন্ধ</button>
+  </div>
+  <p style="color:#666;font-size:12px;margin:6px 0 10px">যেই সালে চাপ দিবেন, ওই সালের সব ইতিহাস দেখাবে।</p>
+  <input class="search" style="border:1px solid #ddd" id="yearSheetSearch" placeholder="সাল খুঁজুন... যেমন: 1971" onkeyup="filterYearSheet()" inputmode="numeric">
+  <div id="yearSheetList"></div>
+</div>
+
+<div id="zoomModal" class="modal" onclick="if(event.target==this) closeZoom()">
+  <img id="zoomImg" src="">
+  <div class="modal-btns">
+    <a id="downloadBtn" href="#" download="mc-alumni-photo.jpg" target="_blank" style="background:#C9A227;color:#0B1E3B">ডাউনলোড</a>
+    <button onclick="closeZoom()" style="background:#fff;color:#111">বন্ধ করুন</button>
+  </div>
+</div>
+
+<div class="bottom">
+  <div class="active" onclick="show('home',this)">হোম</div>
+  <div onclick="show('search',this)">খুঁজুন</div>
+  <div onclick="show('gallery',this)">গ্যালারি</div>
+  <div onclick="show('settings',this)">সেটিংস</div>
+</div>
+
+<script>
+// ★★★ শিট কানেকশন - এই লিংকগুলো কখনো বদলাবেন না ★★★
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwHJHV9SPAm-agY9i6_oNswK-OulawrM_3VgfJNQeDQz9K9k7mh2xYsiwPLtlv5uCKQ/exec";
+const SHEETS = {
+  alumnai: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ1CRDaqVH32vlWtEWJHVcX_7yeOIaSlHAZQLVaVwZQrYu5ZtgwWOoYOFLDmsagO58SZlYdbKr9T13a/pub?gid=0&single=true&output=csv",
+  gallery: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ1CRDaqVH32vlWtEWJHVcX_7yeOIaSlHAZQLVaVwZQrYu5ZtgwWOoYOFLDmsagO58SZlYdbKr9T13a/pub?gid=244517394&single=true&output=csv",
+  histry: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ1CRDaqVH32vlWtEWJHVcX_7yeOIaSlHAZQLVaVwZQrYu5ZtgwWOoYOFLDmsagO58SZlYdbKr9T13a/pub?gid=1821247287&single=true&output=csv",
+  submitted: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ1CRDaqVH32vlWtEWJHVcX_7yeOIaSlHAZQLVaVwZQrYu5ZtgwWOoYOFLDmsagO58SZlYdbKr9T13a/pub?gid=1591411625&single=true&output=csv",
+  teachers: ""
+};
+window.addEventListener('load', function(){ setTimeout(function(){ document.getElementById('splash').classList.add('hide'); }, 2500); });
+function updateNetStatus(){
+  let btn=document.getElementById('syncBtn');
+  if(navigator.onLine){ btn.classList.remove('offline'); }
+  else { btn.classList.add('offline'); showToast('নেট নাই ❌ - অফলাইন মোডে পুরনো ডাটা দেখাচ্ছে', true); }
+}
+function showToast(msg, isOffline){
+  let t=document.getElementById('syncToast');
+  t.innerText=msg;
+  t.className='sync-toast show '+(isOffline?'offline':'');
+  setTimeout(()=>{ t.className='sync-toast'; }, 3000);
+}
+function updateSyncTime(){
+  let now=new Date();
+  let time=now.getHours().toString().padStart(2,'0')+':'+now.getMinutes().toString().padStart(2,'0');
+  document.getElementById('syncTime').innerText=time;
+  let info=document.getElementById('lastSyncInfo');
+  if(info) info.innerText='শেষ সিংক: আজ '+time+' টায়';
+  localStorage.setItem('lastSync', time);
+}
+async function manualSync(){
+  if(!navigator.onLine){ showToast('নেট নাই ❌ - নেট চালু করে আবার চাপ দিন', true); return; }
+  let btn=document.getElementById('syncBtn');
+  btn.classList.add('syncing');
+  showToast('সিংক হচ্ছে... শিট থেকে নতুন ডাটা আনতেছি');
+  await loadSheets();
+  btn.classList.remove('syncing');
+  updateSyncTime();
+  showToast('সিংক হয়ে গেছে ✅ নতুন ডাটা চলে আসছে');
+}
+window.addEventListener('online', updateNetStatus);
+window.addEventListener('offline', updateNetStatus);
+if(screen.orientation && screen.orientation.lock){ try{ screen.orientation.lock('portrait').catch(()=>{}); }catch(e){} }
+let MASTER_SHEET = [{batch:"2002", name:"Mishkat Ahmed", father:"Md. Safar Uddin", mother:"Moriyom Begum"}];
+let SUBMITTED_DATA = [];
+let selectedPhotoData = "";
+let selectedPhotoType = "image/jpeg";
+let GALLERY_IMAGES = [
+  {img:"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800", cap:"এমসি কলেজ ক্যাম্পাস"},
+  {img:"https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800", cap:"কলেজের সামনে বন্ধুরা"},
+  {img:"https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800", cap:"পড়াশোনার দিনগুলো"},
+  {img:"https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=800", cap:"পুনর্মিলনী ২০১৮"},
+  {img:"https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800", cap:"বন্ধুদের আড্ডা"},
+  {img:"https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800", cap:"কেমিস্ট্রি ল্যাব"},
+  {img:"https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800", cap:"কনভোকেশন দিন"},
+  {img:"https://images.unsplash.com/photo-1543269865-cbf427effbad?w=800", cap:"ক্লাসের স্মৃতি"},
+  {img:"https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800", cap:"বিজয়ের দিন"}
+];
+let HISTORY_DATA = [
+  {year:"1927", title:"এমসি কলেজ প্রতিষ্ঠা", desc:"সিলেটের গর্ব, এমসি কলেজের যাত্রা শুরু। রসায়ন বিভাগের স্বপ্নের শুরু এখান থেকেই।", img:"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800"},
+  {year:"1950", title:"রসায়ন বিভাগের যাত্রা", desc:"রসায়ন বিভাগ আনুষ্ঠানিকভাবে যাত্রা শুরু করে। অল্প কিছু ছাত্র আর একজন শিক্ষক দিয়ে শুরু।", img:"https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800"},
+  {year:"1971", title:"মুক্তিযুদ্ধে এমসি কলেজ", desc:"মহান মুক্তিযুদ্ধে এমসি কলেজের ছাত্র-শিক্ষকরা সামনে থেকে নেতৃত্ব দেন।", img:"https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800"},
+  {year:"1985", title:"প্রথম পুনর্মিলনী", desc:"প্রথমবারের মতো পুরনো বন্ধুরা একসাথে হলেন। সেদিন থেকেই Alumni পরিবারের স্বপ্ন শুরু।", img:"https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800"},
+  {year:"2000", title:"নতুন ভবন ও ল্যাব", desc:"আধুনিক ল্যাব আর নতুন ভবন পেলো রসায়ন বিভাগ। গবেষণায় নতুন দিগন্ত খুলে গেলো।", img:"https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800"},
+  {year:"2010", title:"শতবর্ষের পথে", desc:"৮০ বছরের বেশি পথ পাড়ি দিয়ে রসায়ন বিভাগ সিলেটের সেরা বিভাগে পরিণত হয়।", img:"https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800"},
+  {year:"2020", title:"অনলাইন যুগ", desc:"করোনার সময়েও থেমে থাকেনি বন্ধুত্ব। অনলাইনে ক্লাস, আড্ডা আর পুনর্মিলনী চলেছে।", img:"https://images.unsplash.com/photo-1584697964358-3e14ca57658b?w=800"},
+  {year:"2027", title:"১০০ বছর পূর্তি", desc:"১০০ বছরের গর্ব, এক পরিবার। ১৯২৭-২০২৭ — আমরা সবাই একসাথে উদযাপন করছি।", img:"https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800"}
+];
+let TEACHERS_DATA = [
+  {name:"অধ্যক্ষ, এমসি কলেজ", role:"অধ্যক্ষ", type:"অধ্যক্ষ", img:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400", msg:"১০০ বছরের গৌরবময় ইতিহাস নিয়ে এমসি কলেজ আজ এক পরিবার। রসায়ন বিভাগের সাবেক শিক্ষার্থীদের এই মিলন আমাদের জন্য গর্বের। তোমাদের সাফল্যই আমাদের অনুপ্রেরণা।"},
+  {name:"বিভাগীয় প্রধান", role:"বিভাগীয় প্রধান, রসায়ন বিভাগ", type:"শিক্ষক", img:"https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400", msg:"রসায়ন শুধু বইয়ের বিষয় নয়, এটা জীবনের রসায়ন। তোমরা যেখানেই থাকো, এই বিভাগের মান ধরে রাখবে — এটাই আমার প্রত্যাশা। ১০০ বছর পূর্তিতে সবাইকে শুভেচ্ছা।"},
+  {name:"সিনিয়র শিক্ষক", role:"সহযোগী অধ্যাপক, রসায়ন", type:"শিক্ষক", img:"https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400", msg:"পুরনো ছাত্রদের দেখলে মনটা ভরে যায়। তোমরা আজ ডাক্তার, ইঞ্জিনিয়ার, শিক্ষক, বিজ্ঞানী — তোমাদের নিয়েই আমাদের গর্ব। সবসময় যোগাযোগ রেখো।"},
+  {name:"সহকারী শিক্ষক", role:"প্রভাষক, রসায়ন বিভাগ", type:"শিক্ষক", img:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400", msg:"নতুন প্রজন্মকে রসায়নের ভালোবাসা শেখাতে পেরে আমি ধন্য। Alumni পরিবারের এই বন্ধন আরও শক্ত হোক, এটাই কামনা।"},
+  {name:"সিনিয়র কর্মচারী", role:"অফিস সহকারী, রসায়ন বিভাগ", type:"কর্মচারী", img:"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400", msg:"৩০ বছর ধরে এই বিভাগে আছি। কত ছাত্র আসলো গেলো, সবাই আমার সন্তানের মতো। তোমরা আসলে এখনো মনে হয় সেই পুরনো দিন ফিরে আসে।"},
+  {name:"ল্যাব সহকারী", role:"ল্যাব সহকারী, রসায়ন বিভাগ", type:"কর্মচারী", img:"https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400", msg:"ল্যাবে তোমাদের সাথে কাটানো দিনগুলো এখনো মনে পড়ে। তোমরা ভালো থাকো, সুস্থ থাকো — এই দোয়াই করি।"}
+];
+let teacherFilter='all';
+let selectedYear = 'all';
+let historySearchText = '';
+function parseCSVLine(line){
+  let out=[], cur='', inQ=false;
+  for(let i=0;i<line.length;i++){
+    let c=line[i];
+    if(c=='"'){ if(line[i+1]=='"'){cur+='"';i++;} else inQ=!inQ; }
+    else if(c==',' && !inQ){ out.push(cur); cur=''; }
+    else cur+=c;
+  }
+  out.push(cur);
+  return out.map(v=>v.trim().replace(/^"|"$/g,'').trim());
+}
+function parseCSV(text){
+  let lines = text.replace(/\r/g,'').split('\n').filter(l=>l.trim()!=='');
+  if(lines.length<1) return [];
+  let head = parseCSVLine(lines[0]).map(h=>h.toLowerCase());
+  function findCol(keywords){ for(let i=0;i<head.length;i++){ for(let k of keywords){ if(head[i].includes(k)) return i; } } return -1; }
+  let iBatch = findCol(['batch','ব্যাচ','year']);
+  let iName = findCol(['name','নাম','student']);
+  let iFather = findCol(['father','পিতা','বাবা']);
+  let iMother = findCol(['mother','মাতা','মা']);
+  if(iBatch<0 && iName<0){ iBatch=0; iName=1; iFather=2; iMother=3; }
+  return lines.slice(1).map(l=>{ let v=parseCSVLine(l); return {batch:(v[iBatch]||'').trim(), name:(v[iName]||'').trim(), father:(v[iFather]||'').trim(), mother:(v[iMother]||'').trim()}; }).filter(o=>o.name);
+}
+function toDriveLink(url){
+  if(!url) return "";
+  url=url.trim(); if(!url) return "";
+  let m=url.match(/\/d\/([a-zA-Z0-9_-]{10,})/);
+  if(m) return "https://drive.google.com/thumbnail?id="+m[1]+"&sz=w1000";
+  let m2=url.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
+  if(m2) return "https://drive.google.com/thumbnail?id="+m2[1]+"&sz=w1000";
+  if(url.includes("drive.google.com/uc")) return url.replace("uc?export=view","thumbnail")+"&sz=w1000";
+  return url;
+}
+async function loadSheets(){
+  try{ let t=await (await fetch(SHEETS.alumnai+'&t='+Date.now())).text(); let rows=parseCSV(t); if(rows.length>0) MASTER_SHEET=rows; }catch(e){}
+  try{
+    let t=await (await fetch(SHEETS.gallery+'&t='+Date.now())).text();
+    let lines=t.replace(/\r/g,'').split('\n').filter(l=>l.trim()!=='');
+    if(lines.length>1){
+      let head=parseCSVLine(lines[0]).map(h=>h.toLowerCase());
+      let imgCol=0, capCol=1;
+      for(let i=0;i<head.length;i++){ if(head[i].includes('image')||head[i].includes('photo')||head[i].includes('link')||head[i].includes('url')) imgCol=i; if(head[i].includes('caption')||head[i].includes('title')) capCol=i; }
+      let temp=[];
+      lines.slice(1).forEach(l=>{ let v=parseCSVLine(l); let raw=(v[imgCol]||'').trim(); if(!raw||raw.toLowerCase()==='image') return; let img=toDriveLink(raw); if(img.startsWith('http')) temp.push({img:img, cap:v[capCol]||''}); });
+      if(temp.length>0) GALLERY_IMAGES=temp;
+    }
+  }catch(e){}
+  try{
+    let t=await (await fetch(SHEETS.histry+'&t='+Date.now())).text();
+    let lines=t.replace(/\r/g,'').split('\n').filter(l=>l.trim()!=='');
+    if(lines.length>1){
+      let head=parseCSVLine(lines[0]).map(h=>h.toLowerCase());
+      function findCol(keys){ for(let i=0;i<head.length;i++){ for(let k of keys){ if(head[i].includes(k)) return i; } } return -1; }
+      let iYear=findCol(['year','সাল','date']); let iTitle=findCol(['title','শিরোনাম','heading','event','name']); let iDesc=findCol(['description','desc','details','text','about']); let iImg=findCol(['image','photo','cover','link','url','pic']);
+      let temp=[];
+      lines.slice(1).forEach(l=>{ let v=parseCSVLine(l); let year=iYear>=0?(v[iYear]||''):''; let title=iTitle>=0?(v[iTitle]||''):''; let desc=iDesc>=0?(v[iDesc]||''):''; let img=iImg>=0?toDriveLink(v[iImg]||''):''; if(!year&&!title&&!desc) return; temp.push({year:year,title:title,desc:desc,img:img}); });
+      if(temp.length>0) HISTORY_DATA=temp;
+    }
+  }catch(e){}
+  try{
+    if(SHEETS.teachers && SHEETS.teachers.startsWith('http')){
+      let t=await (await fetch(SHEETS.teachers+'&t='+Date.now())).text();
+      let lines=t.replace(/\r/g,'').split('\n').filter(l=>l.trim()!=='');
+      if(lines.length>1){
+        let head=parseCSVLine(lines[0]).map(h=>h.toLowerCase());
+        function findCol(keys){ for(let i=0;i<head.length;i++){ for(let k of keys){ if(head[i].includes(k)) return i; } } return -1; }
+        let iName=findCol(['name','নাম']); let iRole=findCol(['role','পদ','designation','post']); let iType=findCol(['type','category','ধরন']); let iImg=findCol(['image','photo','link','url','pic']); let iMsg=findCol(['msg','message','বাণী','description','desc','text']);
+        let temp=[];
+        lines.slice(1).forEach(l=>{ let v=parseCSVLine(l); let nm=iName>=0?(v[iName]||''):''; if(!nm) return; temp.push({name:nm, role:iRole>=0?(v[iRole]||''):'' , type:iType>=0?(v[iType]||'শিক্ষক'): 'শিক্ষক', img:iImg>=0?toDriveLink(v[iImg]||''): '', msg:iMsg>=0?(v[iMsg]||''):''}); });
+        if(temp.length>0) TEACHERS_DATA=temp;
+      }
+    }
+  }catch(e){}
+  await loadSubmitted();
+  renderGallery(); renderHistory(); renderYearChips(); renderTeachers(); render(); showSavedBox(); loadSettings();
+  let last=localStorage.getItem('lastSync');
+  if(last) document.getElementById('syncTime').innerText=last;
+}
+function renderGallery(){
+  document.getElementById('galleryGrid').innerHTML=GALLERY_IMAGES.map(g=>`<figure><img src="${g.img}" onclick="openZoom('${g.img}')" onerror="this.style.display='none'"><figcaption>${g.cap||''}</figcaption></figure>`).join('');
+}
+function getYears(){
+  let years=[];
+  HISTORY_DATA.forEach(h=>{ let y=(h.year||'').toString().trim(); if(y && !years.includes(y)) years.push(y); });
+  years.sort((a,b)=>parseInt(a)-parseInt(b));
+  return years;
+}
+function renderYearChips(){
+  let years=getYears();
+  let html='<div class="year-chip '+(selectedYear==='all'?'active':'')+'" onclick="selectYear(\'all\')">সব সাল</div>';
+  html+=years.map(y=>`<div class="year-chip ${selectedYear===y?'active':''}" onclick="selectYear('${y}')">${y}</div>`).join('');
+  document.getElementById('yearChips').innerHTML=html;
+  let lbl=document.getElementById('yearBtnLabel');
+  if(lbl) lbl.innerText = selectedYear==='all' ? 'সব সাল' : selectedYear+' সাল';
+}
+function renderHistory(){
+  let cover=document.getElementById('historyImg');
+  let first=HISTORY_DATA.find(h=>h.img);
+  if(first) cover.src=first.img;
+  let list=HISTORY_DATA;
+  if(selectedYear!=='all') list=list.filter(h=>(h.year||'').toString().trim()===selectedYear);
+  if(historySearchText){
+    let q=historySearchText.toLowerCase();
+    list=list.filter(h=>((h.year||'')+' '+(h.title||'')+' '+(h.desc||'')).toLowerCase().includes(q));
+  }
+  let box=document.getElementById('historyList');
+  let empty=document.getElementById('historyEmpty');
+  if(list.length===0){
+    box.innerHTML='';
+    empty.style.display='block';
+    empty.innerText = selectedYear!=='all' ? 'এই সালের ('+selectedYear+') কোনো ইতিহাস এখনো দেওয়া হয় নাই।' : 'এই খোঁজে কোনো ইতিহাস পাওয়া যায়নি।';
+    return;
+  }
+  empty.style.display='none';
+  box.innerHTML=list.map(r=>{
+    let imgHtml = r.img ? `<img src="${r.img}" onclick="openZoom('${r.img}')" onerror="this.style.display='none'">` : '';
+    return `<div class="t-item"><b>${r.year||''}</b> ${r.title?'- '+r.title:''}<br><small>${r.desc||''}</small>${imgHtml}</div>`;
+  }).join('');
+}
+function selectYear(y){
+  selectedYear=y;
+  historySearchText='';
+  document.getElementById('historySearch').value='';
+  renderYearChips(); renderHistory();
+  closeYearSheet();
+}
+function filterHistory(){
+  historySearchText=document.getElementById('historySearch').value.trim();
+  if(/^\d{4}$/.test(historySearchText) && getYears().includes(historySearchText)){
+    selectedYear=historySearchText;
+    renderYearChips();
+  }
+  renderHistory();
+}
+function openYearSheet(){
+  renderYearSheetList('');
+  document.getElementById('yearSheet').classList.add('open');
+  document.getElementById('yearOverlay').classList.add('open');
+}
+function closeYearSheet(){
+  document.getElementById('yearSheet').classList.remove('open');
+  document.getElementById('yearOverlay').classList.remove('open');
+}
+function renderYearSheetList(q){
+  let years=getYears();
+  if(q) years=years.filter(y=>y.includes(q));
+  let counts={};
+  HISTORY_DATA.forEach(h=>{ let y=(h.year||'').toString().trim(); counts[y]=(counts[y]||0)+1; });
+  let html=`<div class="year-row ${selectedYear==='all'?'active':''}" onclick="selectYear('all')"><div><b>সব সাল</b><br><small>${HISTORY_DATA.length} টা ইতিহাস</small></div><span>›</span></div>`;
+  html+=years.map(y=>{
+    let first=HISTORY_DATA.find(h=>(h.year||'').toString().trim()===y);
+    return `<div class="year-row ${selectedYear===y?'active':''}" onclick="selectYear('${y}')"><div><b>${y}</b><br><small>${first?first.title:''} • ${counts[y]} টা বর্ণনা</small></div><span>›</span></div>`;
+  }).join('');
+  if(years.length===0) html='<p style="text-align:center;color:#888;padding:16px">এই সালের কিছু পাওয়া যায়নি</p>';
+  document.getElementById('yearSheetList').innerHTML=html;
+}
+function filterYearSheet(){
+  let q=document.getElementById('yearSheetSearch').value.trim();
+  renderYearSheetList(q);
+}
+function renderTeachers(){
+  let list=TEACHERS_DATA;
+  if(teacherFilter==='শিক্ষক') list=TEACHERS_DATA.filter(t=>t.type==='শিক্ষক');
+  if(teacherFilter==='অধ্যক্ষ') list=TEACHERS_DATA.filter(t=>t.type==='অধ্যক্ষ');
+  if(teacherFilter==='কর্মচারী') list=TEACHERS_DATA.filter(t=>t.type==='কর্মচারী');
+  document.getElementById('teacherList').innerHTML=list.map(t=>`
+    <div class="teacher-card">
+      <span class="teacher-tag">${t.type}</span>
+      <div class="teacher-card-top">
+        <img src="${t.img}" onclick="openZoom('${t.img}')" onerror="this.src='https://i.pravatar.cc/150?img=12'">
+        <div><b>${t.name}</b><br><small>${t.role}</small></div>
+      </div>
+      <div class="teacher-msg">"${t.msg}"</div>
+    </div>
+  `).join('');
+}
+function filterTeacher(type, el){
+  teacherFilter=type;
+  document.querySelectorAll('#teacherChips .chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  renderTeachers();
+}
+async function loadSubmitted(){
+  try{
+    let t=await (await fetch(SHEETS.submitted+'&t='+Date.now())).text();
+    let lines=t.replace(/\r/g,'').split('\n').filter(l=>l.trim()!=='');
+    if(lines.length>1){
+      let head=parseCSVLine(lines[0]).map(h=>h.toLowerCase());
+      let idx={}; head.forEach((h,i)=>idx[h]=i);
+      SUBMITTED_DATA=lines.slice(1).map(l=>{ let v=parseCSVLine(l); return {name:v[idx['name']||0]||'', batch:v[idx['batch']||1]||'', mobile:v[idx['mobile']||2]||'', job:v[idx['job']||3]||'', district:v[idx['district']||4]||'', address:v[idx['address']||5]||'', img:toDriveLink(v[idx['photo']||6]||'')}; }).filter(o=>o.name);
+      SUBMITTED_DATA.forEach(s=>{ if(!data.some(d=>d.name===s.name && d.batch===s.batch)) data.push(s); });
+    }
+  }catch(e){}
+}
+function showDebug(){ let box=document.getElementById('debugBox'); box.style.display='block'; box.innerText='Alumnai: '+MASTER_SHEET.length+' জন\nSubmitted: '+SUBMITTED_DATA.length+' জন\nGallery: '+GALLERY_IMAGES.length+' টা\nHistory: '+HISTORY_DATA.length+' টা'; }
+loadSheets(); renderGallery(); renderHistory(); renderYearChips(); renderTeachers();
+function loadSettings(){
+  let notif = localStorage.getItem('notif') !== 'off';
+  let sw=document.getElementById('notifSwitch');
+  if(sw) sw.className='switch '+(notif?'on':'');
+  let nt=document.getElementById('notifText');
+  if(nt) nt.innerText=notif?'চালু আছে':'বন্ধ আছে';
+  let lang=localStorage.getItem('lang')||'bn';
+  let lv=document.getElementById('langVal');
+  let lt=document.getElementById('langText');
+  if(lv) lv.innerText= lang==='bn' ? 'বাংলা ›' : 'English ›';
+  if(lt) lt.innerText= lang==='bn' ? 'বাংলা — চাপ দিলে English হবে' : 'English — Tap to change to Bangla';
+}
+function toggleNotif(){
+  let cur=localStorage.getItem('notif') !== 'off';
+  let next=!cur;
+  localStorage.setItem('notif', next?'on':'off');
+  loadSettings();
+  alert(next?'নোটিফিকেশন চালু করা হয়েছে ✅':'নোটিফিকেশন বন্ধ করা হয়েছে');
+}
+function toggleLang(){
+  let cur=localStorage.getItem('lang')||'bn';
+  let next= cur==='bn' ? 'en' : 'bn';
+  localStorage.setItem('lang', next);
+  loadSettings();
+  alert(next==='en' ? 'Language changed to English (পরের ভার্সনে পুরো অ্যাপ English হবে)' : 'ভাষা বাংলায় ফিরে আসছে');
+}
+const data=[
+{name:"আরিফ আহমেদ",batch:"2012",job:"সিনিয়র কেমিস্ট, SQUARE",district:"সিলেট",mobile:"01712-345678",img:"https://i.pravatar.cc/100?img=12"},
+{name:"ফারহানা ইসলাম",batch:"2012",job:"শিক্ষক, এমসি কলেজ",district:"মৌলভীবাজার",mobile:"01718-987654",img:"https://i.pravatar.cc/100?img=47"},
+];
+let curBatch='all'; let verifiedStudent=null;
+function render(){
+  let list=data.filter(d=>(curBatch=='all'||d.batch==curBatch));
+  let q=document.getElementById('searchInput').value.toLowerCase();
+  if(q) list=list.filter(d=>(d.name+d.batch+d.mobile+d.district).toLowerCase().includes(q));
+  let mine=JSON.parse(localStorage.getItem('my_alumni')||'[]');
+  mine.forEach(m=>{ if(!list.some(d=>d.name===m.name && d.batch===m.batch)) list.push(m); });
+  document.getElementById('alumniList').innerHTML=list.map(d=>`<div class="alumni"><img src="${d.img||'https://i.pravatar.cc/100?img=12'}"><div><b>${d.name}</b><br><small>ব্যাচ ${d.batch} • ${d.job||''}<br>${d.district||''} • ${d.mobile||''}</small></div><button class="call" onclick="window.location.href='tel:${d.mobile}'">কল</button></div>`).join('') || '<p style="text-align:center;color:#fff">কেউ পাওয়া যায়নি</p>';
+}
+function filterBatch(b,el){curBatch=b;document.querySelectorAll('#chips .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');render();}
+function filterAlumni(){render();}
+function show(id,el){ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById(id).classList.add('active'); if(el){document.querySelectorAll('.bottom div').forEach(d=>d.classList.remove('active'));el.classList.add('active');} if(id=='myinfo') showSavedBox(); if(id=='settings') loadSettings(); window.scrollTo(0,0); }
+function hasBangla(s){ return /[\u0980-\u09FF]/.test(s||''); }
+function toEnglishDigits(s){ let map={'০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9'}; return (s||'').toString().split('').map(c=>map[c]||c).join(''); }
+function checkBangla(input){
+  let err=document.getElementById('verifyErr');
+  if(hasBangla(input.value)){ input.classList.add('error-border'); err.innerText='⚠️ বাংলায় লিখবেন না! সার্টিফিকেটে যেভাবে English এ লেখা আছে, ওইভাবে English এ লিখুন। যেমন: Mishkat Ahmed'; err.style.display='block'; }
+  else { input.classList.remove('error-border'); if(err.innerText.includes('বাংলায়')) err.style.display='none'; }
+}
+function norm(s){
+  if(!s) return '';
+  let x = toEnglishDigits(s.toString().toLowerCase());
+  x = x.replace(/[.,\-_'’`]/g,' ');
+  x = x.replace(/\b(mohammed|mohammad|mohd|muhammad|muhammed|md)\b/g,'md');
+  x = x.replace(/\b(mst|miss|mrs|mr)\b/g,'');
+  x = x.replace(/\s+/g,' ').trim();
+  return x;
+}
+function wordsMatch(a,b){
+  let x=norm(a), y=norm(b);
+  if(!x||!y) return false;
+  if(x===y) return true;
+  if(x.includes(y)||y.includes(x)) return true;
+  let aw=x.split(' ').filter(w=>w.length>1 && w!=='md');
+  let bw=y.split(' ').filter(w=>w.length>1 && w!=='md');
+  if(aw.length>0 && bw.length>0){
+    let common=aw.filter(w=>bw.some(v=>v===w || (v.length>3 && w.length>3 && (v.includes(w)||w.includes(v)))));
+    if(aw.length<=2 && bw.length<=2 && common.length>=1) return true;
+    if(common.length>=2) return true;
+    if(aw.length==1 && bw.length==1 && common.length==1) return true;
+  }
+  return false;
+}
+function cleanMobile(v){return toEnglishDigits((v||'').replace(/[\s-]/g,'').replace(/^\+88/,''));}
+function isValidMobile(v){return /^01[3-9]\d{8}$/.test(cleanMobile(v));}
+function findInSubmitted(name, batch){
+  let b = toEnglishDigits((batch||'').toString()).replace(/[^0-9]/g,'');
+  return SUBMITTED_DATA.find(s=>{
+    let sb = toEnglishDigits((s.batch||'').toString()).replace(/[^0-9]/g,'');
+    return sb===b && wordsMatch(s.name, name);
+  });
+}
+function showSavedBox(){
+  let mine=JSON.parse(localStorage.getItem('my_alumni')||'[]');
+  let box=document.getElementById('savedBox');
+  if(mine.length>0){
+    let m=mine[0];
+    box.style.display='block';
+    document.getElementById('savedImg').src=m.img||'https://i.pravatar.cc/100?img=12';
+    document.getElementById('savedName').innerText=m.name+' • ব্যাচ '+m.batch;
+    document.getElementById('savedDetails').innerText=(m.job||'')+'\n'+(m.district||'')+' • '+(m.mobile||'')+'\n'+(m.address||'');
+    document.getElementById('verifyBox').style.display='none';
+  } else {
+    box.style.display='none';
+    document.getElementById('verifyBox').style.display='block';
+  }
+}
+function editMyInfo(){
+  let mine=JSON.parse(localStorage.getItem('my_alumni')||'[]');
+  let m = mine.length>0 ? mine[0] : (verifiedStudent ? findInSubmitted(verifiedStudent.name, verifiedStudent.batch) : null);
+  if(!m && verifiedStudent) m={name:verifiedStudent.name, batch:verifiedStudent.batch};
+  if(!m) return;
+  verifiedStudent={name:m.name, batch:m.batch};
+  document.getElementById('savedBox').style.display='none';
+  document.getElementById('verifyBox').style.display='none';
+  document.getElementById('formBox').style.display='block';
+  document.getElementById('verifiedBox').style.display='block';
+  document.getElementById('verifiedText').innerText=m.name+' • ব্যাচ '+m.batch+' • এডিট করতেছেন';
+  document.getElementById('fName').value=m.name;
+  document.getElementById('fBatch').value=m.batch;
+  document.getElementById('fMobile').value=m.mobile||'';
+  document.getElementById('fJob').value=m.job||'';
+  document.getElementById('fDistrict').value=m.district||'';
+  document.getElementById('fAddress').value=m.address||'';
+  if(m.img) document.getElementById('photoPreview').innerHTML='<img src="'+m.img+'"><br><small style="color:#2ECC71">আগের ছবি ✓ বদলাতে ক্লিক করেন</small>';
+  document.getElementById('submitBtn').innerText='আপডেট করুন';
+  selectedPhotoData=m.img||'';
+}
+function cancelEdit(){
+  document.getElementById('formBox').style.display='none';
+  document.getElementById('verifiedBox').style.display='none';
+  showSavedBox();
+}
+async function verifyStudent(){
+  let name=document.getElementById('vName').value.trim(); let batch=document.getElementById('vBatch').value.trim(); let father=document.getElementById('vFather').value.trim(); let mother=document.getElementById('vMother').value.trim();
+  let errEl=document.getElementById('verifyErr');
+  errEl.style.display='none';
+  if(hasBangla(name) || hasBangla(father) || hasBangla(mother)){
+    errEl.innerText='⚠️ বাংলায় লিখবেন না! সার্টিফিকেটে যেভাবে English এ লেখা আছে, ওইভাবে লিখুন।\nযেমন: Mishkat Ahmed, Md. Safar Uddin, Moriyom Begum';
+    errEl.style.display='block';
+    if(hasBangla(name)) document.getElementById('vName').classList.add('error-border');
+    if(hasBangla(father)) document.getElementById('vFather').classList.add('error-border');
+    if(hasBangla(mother)) document.getElementById('vMother').classList.add('error-border');
+    return;
+  }
+  ['vName','vFather','vMother'].forEach(id=>document.getElementById(id).classList.remove('error-border'));
+  if(!name||!batch||!father||!mother){ errEl.innerText='৪টা ঘরই পূরণ করুন।'; errEl.style.display='block'; return; }
+  let b=toEnglishDigits(batch).replace(/[^0-9]/g,'');
+  let found=MASTER_SHEET.find(s=>{ let sb=toEnglishDigits((s.batch||'').toString()).replace(/[^0-9]/g,''); return sb===b && wordsMatch(s.name,name) && wordsMatch(s.father,father) && wordsMatch(s.mother,mother); });
+  if(!found){
+    errEl.innerText='তথ্য মিলে নাই।\n\nটিপস:\n• English এ লিখছেন কিনা দেখেন\n• সার্টিফিকেটের বানানটা দেখেন\n• Md. / Mohammad নিয়ে চিন্তা নাই, যেকোনো একটা লিখলেই হবে\n• ছোট/বড় হাতের নিয়ে চিন্তা নাই';
+    errEl.style.display='block'; return;
+  }
+  verifiedStudent=found;
+  await loadSubmitted();
+  let old = findInSubmitted(found.name, found.batch);
+  let mine=JSON.parse(localStorage.getItem('my_alumni')||'[]');
+  let localOld=mine.find(d=>d.batch==found.batch && wordsMatch(d.name,found.name));
+  if(!localOld && old){
+    let obj={name:old.name, batch:old.batch, job:old.job, district:old.district, address:old.address, mobile:old.mobile, img:old.img};
+    mine.push(obj);
+    localStorage.setItem('my_alumni',JSON.stringify(mine));
+    localOld=obj;
+  }
+  let useOld = localOld || old;
+  document.getElementById('verifyBox').style.display='none'; document.getElementById('formBox').style.display='block'; document.getElementById('verifiedBox').style.display='block';
+  document.getElementById('verifiedText').innerText=found.name+' • ব্যাচ '+found.batch+' • যাচাই সফল'+(useOld?' • শিট থেকে আপনার পুরনো তথ্য পাওয়া গেছে ✅':'');
+  document.getElementById('fName').value=found.name; document.getElementById('fBatch').value=found.batch;
+  if(useOld){
+    document.getElementById('fMobile').value=useOld.mobile||'';
+    document.getElementById('fJob').value=useOld.job||'';
+    document.getElementById('fDistrict').value=useOld.district||'';
+    document.getElementById('fAddress').value=useOld.address||'';
+    if(useOld.img && useOld.img.startsWith('http')){
+      document.getElementById('photoPreview').innerHTML='<img src="'+useOld.img+'"><br><small style="color:#2ECC71">শিট থেকে আপনার ছবি পাওয়া গেছে ✓ বদলাতে ক্লিক করেন</small>';
+      selectedPhotoData=useOld.img;
+    }
+    document.getElementById('submitBtn').innerText='আপডেট করুন';
+  }
+}
+function resetVerify(){ verifiedStudent=null; localStorage.removeItem('my_alumni'); document.getElementById('savedBox').style.display='none'; document.getElementById('verifyBox').style.display='block'; document.getElementById('formBox').style.display='none'; document.getElementById('verifiedBox').style.display='none'; ['vName','vBatch','vFather','vMother'].forEach(id=>{document.getElementById(id).value=''; document.getElementById(id).classList.remove('error-border');}); render(); }
+function previewPhoto(input){
+  let file=input.files[0]; if(!file) return;
+  let reader=new FileReader();
+  reader.onload=function(e){ selectedPhotoData=e.target.result; selectedPhotoType=file.type; document.getElementById('photoPreview').innerHTML='<img src="'+e.target.result+'"><br><small style="color:#2ECC71">ছবি সিলেক্ট হয়েছে ✓ বদলাতে আবার ক্লিক করেন</small>'; };
+  reader.readAsDataURL(file);
+}
+async function submitInfo(){
+  let btn = document.getElementById('submitBtn');
+  if(btn.disabled) return;
+  if(!verifiedStudent){ alert('আগে যাচাই করুন।'); return; }
+  let mobile=document.getElementById('fMobile').value.trim(); let job=document.getElementById('fJob').value.trim(); let district=document.getElementById('fDistrict').value.trim(); let address=document.getElementById('fAddress').value.trim();
+  if(!isValidMobile(mobile)){ document.getElementById('mobileErr').style.display='block'; return; }
+  document.getElementById('mobileErr').style.display='none';
+  let obj={name:verifiedStudent.name, batch:verifiedStudent.batch, job, district, address, mobile:cleanMobile(mobile), img:selectedPhotoData||'https://i.pravatar.cc/100?img=12'};
+  let mine=JSON.parse(localStorage.getItem('my_alumni')||'[]');
+  let idx=mine.findIndex(d=>d.batch==obj.batch && wordsMatch(d.name,obj.name));
+  if(idx>=0) mine[idx]=obj; else mine.push(obj);
+  localStorage.setItem('my_alumni',JSON.stringify(mine));
+  btn.disabled=true; btn.innerText='সেভ হচ্ছে... আবার চাপ দিবেন না';
+  document.getElementById('saveStatus').style.display='block';
+  document.getElementById('saveStatus').innerText='শিটে পাঠানো হচ্ছে... একটু অপেক্ষা করেন';
+  try{
+    await fetch(APPS_SCRIPT_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({name:obj.name, batch:obj.batch, mobile:obj.mobile, job:obj.job, district:obj.district, address:obj.address, photo:selectedPhotoData, photoType:selectedPhotoType})});
+    await new Promise(r=>setTimeout(r,2000));
+    alert('তথ্য আপডেট হয়ে গেছে!');
+  }catch(e){ alert('নেট সমস্যা, আবার চেষ্টা করেন। আপনার ফোনে সেভ আছে।'); }
+  document.getElementById('saveStatus').style.display='none';
+  btn.disabled=false; btn.innerText='সংরক্ষণ করুন';
+  document.getElementById('formBox').style.display='none'; document.getElementById('verifiedBox').style.display='none'; showSavedBox(); render();
+}
+function openZoom(src){ document.getElementById('zoomImg').src=src; document.getElementById('downloadBtn').href=src; document.getElementById('zoomModal').classList.add('open'); }
+function closeZoom(){document.getElementById('zoomModal').classList.remove('open');}
+render(); showSavedBox(); loadSettings(); updateNetStatus();
+</script>
+</body>
+</html>
